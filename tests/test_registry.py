@@ -12,7 +12,7 @@ def test_plugin_function_basic():
 
     engine = Engine(rules=reg.build_rules())
     facts, fired = engine.run(Facts({"country": "US", "subtotal": 100}))
-    assert facts["tax"] == 7.0
+    assert abs(facts["tax"] - 7.0) < 1e-9
     assert [r.name for r in fired] == ["apply_tax"]
 
 

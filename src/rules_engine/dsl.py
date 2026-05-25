@@ -55,7 +55,7 @@ def dsl(source: str) -> DSLExpression:
 
     Raises DSLError if the expression uses disallowed syntax.
     """
-    normalized = _normalize(source)
+    normalized = _normalize(source).strip()
     try:
         tree = ast.parse(normalized, mode="eval")
     except SyntaxError as e:

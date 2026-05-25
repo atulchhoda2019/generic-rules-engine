@@ -1,0 +1,26 @@
+                              INVOICE
+                              -------
+
+From:    Acme Cleaning Services
+         123 Main St, Springfield IL
+         FEIN: 12-3456789
+
+To:      Atul Chhoda Industries
+         Accounts Payable
+
+Invoice #: ACS-2026-0042
+Date:      May 20, 2026
+Due:       Jun 19, 2026 (Net 30)
+
+Description                              Qty    Rate     Amount
+-------------------------------------------------------------------
+Office cleaning - May 2026                1   $450.00   $450.00
+Window cleaning - 5 floors                5    $40.00   $200.00
+Carpet shampooing - lobby                 1   $325.00   $325.00
+                                                       --------
+                                              Subtotal  $975.00
+                                              Tax (7%)   $68.25
+                                              TOTAL   $1,043.25
+
+Payment: ACH preferred. Bank details on file.
+Thank you for your business.

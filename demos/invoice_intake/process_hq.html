@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoice Intake — Process HQ</title>
+<style>
+  :root { color-scheme: light; --fg: #0f172a; --muted: #64748b; --bg: #f8fafc;
+           --border: #e2e8f0; --accent: #2563eb; }
+  body { margin: 0; padding: 24px; font: 14px/1.4 -apple-system, system-ui, sans-serif;
+          color: var(--fg); background: var(--bg); }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  .sub { color: var(--muted); margin-bottom: 24px; }
+  section { background: #fff; border: 1px solid var(--border); border-radius: 8px;
+             padding: 16px; margin-bottom: 16px; }
+  section h2 { margin: 0 0 12px; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  th { background: #f1f5f9; font-weight: 600; }
+  .timeline { list-style: none; padding: 0; margin: 0; max-height: 50vh; overflow: auto;
+               font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; }
+  .timeline li { padding: 4px 0; border-bottom: 1px dotted var(--border); }
+  .ts { color: var(--muted); }
+  .etype { color: var(--accent); font-weight: 600; }
+  .actor { color: #475569; margin-left: 6px; }
+  pre { margin: 4px 0 0; padding: 6px; background: #f8fafc; border-radius: 4px; overflow: auto; }
+</style>
+</head>
+<body>
+  <h1>Invoice Intake — Process HQ</h1>
+  <div class="sub">17 audit events captured.</div>
+
+  <section>
+    <h2>Processes</h2>
+    <table>
+      <thead><tr><th>Model</th><th>Started</th><th>Completed</th><th>Failed</th><th>Avg cycle</th></tr></thead>
+      <tbody><tr><td>invoice_intake</td><td>1</td><td>1</td><td>0</td><td>0.00s</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Activities</h2>
+    <table>
+      <thead><tr><th>Activity ID</th><th>Runs</th><th>Failures</th><th>Suspensions</th><th>Avg</th><th>p50</th></tr></thead>
+      <tbody><tr><td>apply_extraction</td><td>1</td><td>0</td><td>0</td><td>0 ms</td><td>0 ms</td></tr>
+<tr><td>classify_vendor</td><td>1</td><td>0</td><td>0</td><td>0 ms</td><td>0 ms</td></tr>
+<tr><td>manager_review</td><td>0</td><td>0</td><td>1</td><td>0 ms</td><td>0 ms</td></tr>
+<tr><td>post_invoice</td><td>1</td><td>0</td><td>0</td><td>0 ms</td><td>0 ms</td></tr>
+<tr><td>route</td><td>1</td><td>0</td><td>0</td><td>0 ms</td><td>0 ms</td></tr>
+<tr><td>route_gateway</td><td>1</td><td>0</td><td>0</td><td>0 ms</td><td>0 ms</td></tr>
+<tr><td>validate</td><td>1</td><td>0</td><td>0</td><td>0 ms</td><td>0 ms</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Audit timeline</h2>
+    <ol class='timeline'><li><span class='ts'>22:32:45.630</span> <span class='etype'>process.started</span> <span class='actor'>process_engine</span><details><summary>payload</summary><pre>{&quot;model&quot;: &quot;invoice_intake&quot;, &quot;context_keys&quot;: [&quot;threshold&quot;]}</pre></details></li>
+<li><span class='ts'>22:32:45.630</span> <span class='etype'>activity.started</span> <span class='actor'>activity:apply_extraction</span><details><summary>payload</summary><pre>{&quot;name&quot;: &quot;Promote extracted fields into context&quot;}</pre></details></li>
+<li><span class='ts'>22:32:45.630</span> <span class='etype'>activity.completed</span> <span class='actor'>activity:apply_extraction</span><details><summary>payload</summary><pre>{&quot;output_keys&quot;: [&quot;document_id&quot;, &quot;due_date&quot;, &quot;invoice_id&quot;, &quot;total_amount&quot;, &quot;vendor_name&quot;], &quot;duration_ms&quot;: 0}</pre></details></li>
+<li><span class='ts'>22:32:45.630</span> <span class='etype'>activity.started</span> <span class='actor'>activity:validate</span><details><summary>payload</summary><pre>{&quot;name&quot;: &quot;Validate invoice fields&quot;}</pre></details></li>
+<li><span class='ts'>22:32:45.630</span> <span class='etype'>activity.completed</span> <span class='actor'>activity:validate</span><details><summary>payload</summary><pre>{&quot;output_keys&quot;: [&quot;document_id&quot;, &quot;due_date&quot;, &quot;invoice_id&quot;, &quot;threshold&quot;, &quot;total_amount&quot;, &quot;validation&quot;, &quot;vendor_name&quot;], &quot;duration_ms&quot;: 0}</pre></details></li>
+<li><span class='ts'>22:32:45.630</span> <span class='etype'>activity.started</span> <span class='actor'>activity:classify_vendor</span><details><summary>payload</summary><pre>{&quot;name&quot;: &quot;Classify vendor category&quot;}</pre></details></li>
+<li><span class='ts'>22:32:45.630</span> <span class='etype'>activity.completed</span> <span class='actor'>activity:classify_vendor</span><details><summary>payload</summary><pre>{&quot;output_keys&quot;: [&quot;vendor_category&quot;], &quot;duration_ms&quot;: 0}</pre></details></li>
+<li><span class='ts'>22:32:45.630</span> <span class='etype'>activity.started</span> <span class='actor'>activity:route</span><details><summary>payload</summary><pre>{&quot;name&quot;: &quot;Decide routing&quot;}</pre></details></li>
+<li><span class='ts'>22:32:45.630</span> <span class='etype'>activity.completed</span> <span class='actor'>activity:route</span><details><summary>payload</summary><pre>{&quot;output_keys&quot;: [&quot;agent_answer&quot;, &quot;agent_answer_steps&quot;, &quot;agent_answer_stopped&quot;], &quot;duration_ms&quot;: 0}</pre></details></li>
+<li><span class='ts'>22:32:45.630</span> <span class='etype'>activity.started</span> <span class='actor'>activity:route_gateway</span><details><summary>payload</summary><pre>{&quot;name&quot;: &quot;Branch on amount + agent decision&quot;}</pre></details></li>
+<li><span class='ts'>22:32:45.630</span> <span class='etype'>activity.completed</span> <span class='actor'>activity:route_gateway</span><details><summary>payload</summary><pre>{&quot;output_keys&quot;: [&quot;needs_review&quot;], &quot;duration_ms&quot;: 0}</pre></details></li>
+<li><span class='ts'>22:32:45.630</span> <span class='etype'>activity.started</span> <span class='actor'>activity:manager_review</span><details><summary>payload</summary><pre>{&quot;name&quot;: &quot;Manager reviews invoice&quot;}</pre></details></li>
+<li><span class='ts'>22:32:45.630</span> <span class='etype'>activity.suspended</span> <span class='actor'>activity:manager_review</span><details><summary>payload</summary><pre>{&quot;human_task_id&quot;: &quot;4b2f12b6-84b6-449e-ab23-09be391bdc65&quot;, &quot;duration_ms&quot;: 0}</pre></details></li>
+<li><span class='ts'>22:32:45.630</span> <span class='etype'>process.resumed</span> <span class='actor'>process_engine</span><details><summary>payload</summary><pre>{&quot;output_keys&quot;: [&quot;hitl_decision&quot;]}</pre></details></li>
+<li><span class='ts'>22:32:45.630</span> <span class='etype'>activity.started</span> <span class='actor'>activity:post_invoice</span><details><summary>payload</summary><pre>{&quot;name&quot;: &quot;Post invoice to Data Fabric&quot;}</pre></details></li>
+<li><span class='ts'>22:32:45.630</span> <span class='etype'>activity.completed</span> <span class='actor'>activity:post_invoice</span><details><summary>payload</summary><pre>{&quot;output_keys&quot;: [&quot;_persisted_id&quot;], &quot;duration_ms&quot;: 0}</pre></details></li>
+<li><span class='ts'>22:32:45.630</span> <span class='etype'>process.completed</span> <span class='actor'>process_engine</span><details><summary>payload</summary><pre>{&quot;cycle_time_seconds&quot;: 0.0002849102020263672}</pre></details></li></ol>
+  </section>
+</body>
+</html>

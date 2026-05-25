@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "rules-engine"
-version = "0.1.0"
-description = "A generic, embeddable Python rules engine with DSL, JSON/YAML, decision-table, and plugin-function rule styles."
+version = "0.2.0"
+description = "A generic Python rules engine plus a four-layer process platform: data fabric, deterministic process orchestration, model-agnostic AI (skills, agents, doc intel), and process-HQ insight."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
@@ -32,6 +32,9 @@ dev = [
     "ruff>=0.4",
     "mypy>=1.8",
 ]
+anthropic = ["anthropic>=0.39"]
+openai    = ["openai>=1.40"]
+all-ai    = ["anthropic>=0.39", "openai>=1.40"]
 
 [project.scripts]
 rules-engine = "rules_engine.cli:main"

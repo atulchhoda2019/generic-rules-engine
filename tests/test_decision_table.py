@@ -36,7 +36,9 @@ def test_decision_table_fallback():
 
 
 def test_load_decision_table_from_csv(tmp_path):
+    import csv
     p = tmp_path / "rules.csv"
-    p.write_text("\n".join(",".join(row) for row in TABLE))
+    with p.open("w", newline="") as f:
+        csv.writer(f).writerows(TABLE)
     rules = load_decision_table(p)
     assert [r.name for r in rules] == ["us_high", "us_low", "eu_any", "fallback"]
