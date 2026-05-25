@@ -1,0 +1,20 @@
+- name: vip_discount
+  when: "tier == 'gold' AND total > 100"
+  then:
+    set:
+      discount: 0.2
+  priority: 10
+  tags: [pricing]
+
+- name: free_shipping
+  when: "total > 50"
+  then:
+    set:
+      free_shipping: true
+  tags: [shipping]
+
+- name: us_sales_tax
+  when: "country == 'US'"
+  then:
+    set:
+      tax_rate: 0.07

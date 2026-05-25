@@ -1,0 +1,5 @@
+name,when:country,when:total,set:shipping,set:tax_rate,priority
+us_high,US,> 100,free,0.07,10
+us_low,US,<= 100,standard,0.07,5
+eu_any,in [DE FR],*,standard,0.20,1
+fallback,*,*,standard,0.0,0
