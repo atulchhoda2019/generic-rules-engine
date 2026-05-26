@@ -1,6 +1,6 @@
 # rules-engine
 
-A generic Python rules engine **and** an embedded four-layer process platform that runs AI inside deterministic workflows — the architecture pattern Appian calls "AI in a Process."
+A generic Python rules engine **and** an embedded four-layer process platform that runs AI inside deterministic workflows 
 
 You can use it as a plain rules library. You can also use it to compose a `Document → DocIntel → RulesEngine → Agent → HumanTask → RecordUpdate → Dashboard` flow in one file, with audit trail and HITL queue thrown in.
 
