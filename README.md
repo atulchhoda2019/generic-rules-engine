@@ -12,7 +12,7 @@ You can use it as a plain rules library. You can also use it to compose a `Docum
 ├─────────────────────────────────────────────────────────────────┤
 │  ai        — providers, skills, agents, document intelligence    │
 │  process   — ProcessModel + Activities + HITL queue              │
-│  rules     — DSL / JSON / YAML / decision tables / plugins       │
+│  rules     — DSL / JSON / YAML / TOML / decision tables / plugins│
 ├─────────────────────────────────────────────────────────────────┤
 │  data_fabric — RecordTypes over memory or SQLite + documents     │
 ├─────────────────────────────────────────────────────────────────┤
@@ -46,6 +46,24 @@ engine.add(Rule(
 facts, fired = engine.run({"tier": "gold", "total": 250})
 print(facts["discount"])  # 0.2
 ```
+
+For TOML, put each rule in a `[[rules]]` table in `rules.toml`:
+
+```toml
+[[rules]]
+name = "vip_discount"
+when = "tier == 'gold' AND total > 100"
+then.set.discount = 0.2
+```
+
+Use `from rules_engine.loaders import load_toml` and pass `load_toml("rules.toml")`
+to `Engine(rules=...)`, or run `rules-engine run --rules rules.toml --facts facts.json`.
+Python 3.11+ uses the standard library; earlier supported versions install `tomli`.
+
+The CLI prints dates, times and datetimes as ISO 8601 strings, including inside
+lists and tables. The Python API keeps the native values. Non-finite numbers
+(`nan`, `inf`, `-inf`) cannot be represented in JSON: the CLI reports an error on
+stderr and exits with status 2 without writing a partial result.
 
 ### Data Fabric
 
@@ -122,7 +140,7 @@ It ingests a sample invoice, extracts fields with confidence scoring, validates 
 ```
 src/rules_engine/
   engine.py, dsl.py, facts.py, registry.py, cli.py
-  loaders/         # JSON, YAML, decision-table loaders
+  loaders/         # JSON, YAML, TOML, decision-table loaders
   data_fabric/     # RecordType, FieldSpec, sources/memory.py, sources/sqlite.py, documents.py
   process/         # model, activities, instance, engine, hitl
   ai/              # providers, skills, agents, doc_intel
