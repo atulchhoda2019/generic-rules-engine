@@ -1,0 +1,10 @@
+[[rules]]
+name = "vip_discount"
+when = "tier == 'gold' AND total > 100"
+priority = 10
+then.set.discount = 0.2
+
+[[rules]]
+name = "free_shipping"
+when = "total > 50"
+then.set.free_shipping = true

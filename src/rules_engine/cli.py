@@ -9,7 +9,7 @@ from pathlib import Path
 
 from rules_engine.engine import Engine, ExecutionMode
 from rules_engine.facts import Facts
-from rules_engine.loaders import load_decision_table, load_json, load_yaml
+from rules_engine.loaders import load_decision_table, load_json, load_toml, load_yaml
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -17,7 +17,9 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     run = sub.add_parser("run", help="Run a rules file against a facts file.")
-    run.add_argument("--rules", required=True, help="Path to .json, .yaml/.yml, or .csv rules file.")
+    run.add_argument(
+        "--rules", required=True, help="Path to .json, .yaml/.yml, .toml, or .csv rules file."
+    )
     run.add_argument("--facts", required=True, help="Path to a JSON facts file.")
     run.add_argument(
         "--mode",
@@ -38,6 +40,8 @@ def _cmd_run(rules_path: str, facts_path: str, mode: ExecutionMode) -> int:
         rules = load_json(p)
     elif suffix in (".yml", ".yaml"):
         rules = load_yaml(p)
+    elif suffix == ".toml":
+        rules = load_toml(p)
     elif suffix == ".csv":
         rules = load_decision_table(p)
     else:
