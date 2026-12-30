@@ -1,4 +1,5 @@
 import json
+from datetime import date, datetime, time, timezone
 from pathlib import Path
 
 import pytest
@@ -40,3 +41,42 @@ def test_reports_invalid_rule_name(tmp_path):
     path.write_text('[[rules]]\nname = "missing_condition"')
     with pytest.raises(ValueError, match="missing_condition"):
         load_toml(path)
+
+
+
+def test_toml_dates_are_native_in_engine_and_iso_in_cli(tmp_path, capsys):
+    rules = tmp_path / "calendar.toml"
+    rules.write_text(
+        '[[rules]]\nname = "ship"\nwhen = "total > 0"\n'
+        'then.set.ship_date = 2026-12-30\n'
+        'then.set.schedule = { times = [09:15:00, 2026-12-30T12:00:00Z] }\n'
+    )
+    facts = tmp_path / "facts.json"
+    facts.write_text('{"total": 1}')
+    result, _ = Engine(rules=load_toml(rules)).run({"total": 1})
+    assert result["ship_date"] == date(2026, 12, 30)
+    assert result["schedule"]["times"] == [
+        time(9, 15),
+        datetime(2026, 12, 30, 12, tzinfo=timezone.utc),
+    ]
+
+    assert main(["run", "--rules", str(rules), "--facts", str(facts)]) == 0
+    data = json.loads(capsys.readouterr().out)["facts"]
+    assert data["ship_date"] == "2026-12-30"
+    assert data["schedule"]["times"] == ["09:15:00", "2026-12-30T12:00:00+00:00"]
+
+
+@pytest.mark.parametrize("value", ["nan", "inf", "-inf"])
+def test_toml_cli_rejects_nonfinite_output(tmp_path, capsys, value):
+    rules = tmp_path / "limits.toml"
+    rules.write_text(
+        '[[rules]]\nname = "limits"\nwhen = "total > 0"\n'
+        f'then.set.thresholds = [0.5, {value}]\n'
+    )
+    facts = tmp_path / "facts.json"
+    facts.write_text('{"total": 1}')
+
+    assert main(["run", "--rules", str(rules), "--facts", str(facts)]) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "non-finite" in captured.err

@@ -60,6 +60,11 @@ Use `from rules_engine.loaders import load_toml` and pass `load_toml("rules.toml
 to `Engine(rules=...)`, or run `rules-engine run --rules rules.toml --facts facts.json`.
 Python 3.11+ uses the standard library; earlier supported versions install `tomli`.
 
+The CLI prints dates, times and datetimes as ISO 8601 strings, including inside
+lists and tables. The Python API keeps the native values. Non-finite numbers
+(`nan`, `inf`, `-inf`) cannot be represented in JSON: the CLI reports an error on
+stderr and exits with status 2 without writing a partial result.
+
 ### Data Fabric
 
 ```python
